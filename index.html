@@ -14,7 +14,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#310d19">
 <link rel="icon" href="plate-stamp.webp" type="image/webp">
-<link rel="preload" href="CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="CormorantGaramond_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Jost_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="opening-paper.webp" as="image" fetchpriority="high">
+<link rel="preload" href="velvet-phone.webp" as="image" fetchpriority="high" media="(max-width:700px)">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="opening.css">
 <link rel="stylesheet" href="festive.css">
@@ -60,6 +63,19 @@
     </div>
   </div>
 </section>
+<script>
+// Show the envelope at once, before the rest of the page is ready. A tap made this early is remembered for opening.js.
+(()=>{
+  const hash=location.hash,gate=document.getElementById('opening');
+  if(hash&&hash!=='#invitation'&&!hash.startsWith('#for='))return;
+  if(hash.startsWith('#for=')){
+    let guest='';try{guest=decodeURIComponent(hash.slice(5).replace(/\+/g,' ')).trim().slice(0,48)}catch{}
+    if(guest){const el=document.getElementById('envelopeName');el.textContent=guest;el.classList.add('for-guest')}
+  }
+  document.documentElement.classList.add('entry-locked','entry-first');gate.hidden=false;
+  gate.addEventListener('click',e=>{const b=e.target.closest('button');if(b)window.entryTap=b.id});
+})();
+</script>
 <div id="ambientPetals" aria-hidden="true"></div>
 <svg class="defs" width="0" height="0" aria-hidden="true"><defs>
   <clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1H1V.4H0.9625A0.0893 0.0714 0 0 0 0.9425 0.2820A0.0893 0.0714 0 0 0 0.8700 0.1780A0.0928 0.0742 0 0 0 0.7500 0.1000A0.0934 0.0747 0 0 0 0.6075 0.0500Q0.5400 0.0360 0.5000 0.0000Q0.4600 0.0360 0.3925 0.0500A0.0934 0.0747 0 0 0 0.2500 0.1000A0.0928 0.0742 0 0 0 0.1300 0.1780A0.0893 0.0714 0 0 0 0.0575 0.2820A0.0893 0.0714 0 0 0 0.0375 0.4000H0Z"/></clipPath>
@@ -97,7 +113,7 @@
       </div>
       <div class="hero-portrait">
         <div class="halo mandala" data-mandala="halo" aria-hidden="true"></div>
-        <div class="jharokha arch-photo"><div class="pane"><img src="portrait.webp" alt="Hand-painted lo-fi illustration of Poonam in her red and gold bridal attire" fetchpriority="high"></div><svg class="arch-edge" aria-hidden="true"><use href="#arch-line"/></svg></div>
+        <div class="jharokha arch-photo"><div class="pane"><picture><source media="(max-width:700px)" srcset="portrait-phone.webp"><img src="portrait.webp" alt="Hand-painted lo-fi illustration of Poonam in her red and gold bridal attire" fetchpriority="low"></picture></div><svg class="arch-edge" aria-hidden="true"><use href="#arch-line"/></svg></div>
         <div class="arch-caption"><span aria-hidden="true"></span><span data-hi="शुभ विवाह">Shubh Vivah</span><span aria-hidden="true"></span></div>
       </div>
       <div class="hero-details">
@@ -208,7 +224,7 @@
   </section>
   <section id="film" class="film-section">
     <div class="film-preview reveal">
-      <div class="film-poster"><img src="portrait.webp" alt="" loading="lazy"></div>
+      <div class="film-poster"><picture><source media="(max-width:700px)" srcset="portrait-phone.webp"><img src="portrait.webp" alt="" loading="lazy"></picture></div>
       <div class="film-caption"><span data-hi="पूनम">Poonam</span><em>&amp;</em><span data-hi="ऋषिकेश">Rishikesh</span><small data-hi="१८ जनवरी २०२७">18 January 2027</small></div>
       <button id="play" class="film-play" data-video aria-label="Play invitation film"><span class="big-play" aria-hidden="true"></span></button>
     </div>
@@ -246,8 +262,8 @@
   <div class="movie"><video playsinline controls preload="none" src="Invitation.mp4"></video><button id="close" aria-label="Close video">×</button></div>
   <a href="Invitation.mp4" download="Poonam-Rishikesh-Save-the-Date.mp4" data-hi="वीडियो डाउनलोड करें">Download invitation film</a>
 </dialog>
-<script src="site.js"></script>
-<script src="festive.js"></script>
-<script src="opening.js"></script>
+<script src="site.js" defer></script>
+<script src="opening.js" defer></script>
+<script src="festive.js" defer></script>
 </body>
 </html>

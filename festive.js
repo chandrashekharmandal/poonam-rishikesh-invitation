@@ -1,10 +1,15 @@
 // The festive layer: everything here is drawn in code, so it adds almost nothing to the download.
-{
+(async()=>{
  const calm=matchMedia('(prefers-reduced-motion: reduce)');
  const rand=(a,b)=>a+Math.random()*(b-a);
  const isHindi=()=>document.documentElement.lang==='hi';
  const base=()=>location.origin+location.pathname;
  const whatsapp=(text,number='')=>'https://wa.me/'+number.replace(/\D/g,'')+'?text='+encodeURIComponent(text);
+
+ // Draw in small pieces, so the envelope stays smooth while the page is built behind it.
+ // Links that skip the envelope get everything at once.
+ const behindEnvelope=document.documentElement.classList.contains('entry-locked');
+ const breathe=(ms=24)=>behindEnvelope?new Promise(r=>setTimeout(r,ms)):null;
 
  // Pause decoration that is off screen, to save phone batteries.
  const near=(el,fn,margin='0px')=>new IntersectionObserver(es=>es.forEach(e=>fn(e.isIntersecting)),{rootMargin:margin}).observe(el);
@@ -39,6 +44,7 @@
   }
  };
 
+ await breathe(900);
  /* ---------- mandalas ---------- */
  const at=(r,a)=>`${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`;
  function mandala(){
@@ -58,12 +64,14 @@
   petals(48,350,372,.5,8);dots(24,384,3,8);
   return `<svg viewBox="-400 -400 800 800">${out}</svg>`;
  }
- document.querySelectorAll('[data-mandala]').forEach(el=>{
+ for(const el of document.querySelectorAll('[data-mandala]')){
+  await breathe();
   el.innerHTML=mandala();
   if(el.dataset.mandala==='henna')new IntersectionObserver((es,io)=>es.forEach(e=>{if(e.isIntersecting){el.classList.add('drawn');io.disconnect()}}),{threshold:.15}).observe(el);
   else near(el,on=>el.firstChild.style.animationPlayState=on?'running':'paused');
- });
+ }
 
+ await breathe();
  /* ---------- marigold toran ---------- */
  const frill=(r,n)=>{let d='';for(let k=0;k<=n;k++)d+=(k?`A${r*.24} ${r*.24} 0 0 1 `:'M')+at(r,k*Math.PI*2/n);return d+'Z'};
  const flower=(id,a,b,c)=>`<symbol id="${id}" viewBox="-13 -13 26 26" overflow="visible"><path fill="${a}" d="${frill(10.5,12)}"/><path fill="${b}" d="${frill(7.4,10)}"/><path fill="${c}" d="${frill(4,8)}"/></symbol>`;
@@ -100,6 +108,7 @@
  music.addEventListener('play',musicLabel);music.addEventListener('pause',musicLabel);musicLabel();
  document.querySelector('[data-shower]').onclick=()=>window.petalShower(70,'marigold');
 
+ await breathe();
  /* ---------- seven pheras ---------- */
  const NS='http://www.w3.org/2000/svg',make=html=>{const g=document.createElementNS(NS,'g');g.innerHTML=html;return g};
  const stage=document.getElementById('phereStage'),vows=document.getElementById('vows'),beads=document.getElementById('beads'),next=document.getElementById('phereNext');
@@ -162,7 +171,9 @@
   <path d="M-12-172Q-20-206 6-209Q31-207 25-173Q7-185-12-172Z" fill="url(#turban)"/><path d="M-13-177Q2-206 27-190M-14-186Q-2-206 18-206M-11-172Q8-194 26-179" fill="none" stroke="#f3c468" stroke-width="1.700"/>
   <path d="M-12-184q-13 6-12 30q4 8 8 0q-2-14 6-22z" fill="url(#stole)"/><path d="M-24-156q4 9 8 1" fill="none" stroke="#f3c468" stroke-width="2"/>
   <path d="M15-196q-1-17 11-25q3 14-6 26z" fill="#fff6df"/><path d="M17-197q1-11 8-20" fill="none" stroke="#dda94f" stroke-width="1.200"/><circle cx="16.500" cy="-193" r="4.600" fill="#f3c468"/><circle cx="16.500" cy="-193" r="2.200" fill="#1f7a55"/>`);
+ await breathe();
  const grad=(id,stops,v=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}">${stops.map((c,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+ await breathe();
  stage.innerHTML=`<svg viewBox="0 0 700 590"><defs>${flower('pf-o','#d9480f','#f26a14','#ff9a2e')}${flower('pf-y','#e8890c','#ffb51f','#ffe07a')}
   ${grad('stone',['#caa06a','#fbe6bf','#b88a55'],0)}${grad('stone-far',['#8d6350','#c79a78','#7a5146'],0)}${grad('veil',['#d32a45','#a01232'])}${grad('lehenga',['#e03a4e','#b01733'])}${grad('ivory',['#fffaf0','#ecd9b4'])}${grad('stole',['#cf2d47','#8f1230'])}${grad('turban',['#e0405a','#a31836'])}${grad('drape',['#a81c3a','#6d0f29'])}${grad('cream-drape',['#fff0d0','#e0bd86'])}</defs>
   <ellipse cx="350" cy="350" rx="330" ry="230" fill="url(#glow)" opacity=".28"/>
@@ -182,6 +193,7 @@
   ${Array.from({length:27},(_,i)=>bloom(26+i*25,86,25,i%3?'pf-o':'pf-y')).join('')}
   <path d="M336 22h28l-5-13q12-11 0-22q-9-6-9-16q0 10-9 16q-12 11 0 22z" fill="#f0c06b"/>
   <g>${diyas}</g></svg>`;
+ await breathe();
  const cloth=make('<path fill="none" stroke="#f3c468" stroke-width="11" stroke-linecap="round"/><path fill="none" stroke="#c22a43" stroke-width="7" stroke-linecap="round"/><g><path d="M-3 4l-9 22 8-3 3 7 4-22zM3 4l9 20-8-2-2 8-3-20z" fill="#c22a43" stroke="#f3c468" stroke-width="1.500"/><circle r="7" fill="#dd4560" stroke="#f3c468" stroke-width="2"/></g>');
  const behind=stage.querySelector('#behind'),front=stage.querySelector('#front'),lamps=[...stage.querySelectorAll('.diya')],steps=[...next.children];
  const legs=[...groom.querySelectorAll('.leg')],START=Math.PI*1.215,GAP=Math.PI*.2;
@@ -213,6 +225,7 @@
   `<circle cx="50" cy="42" r="30" fill="#ffe4a6"/>${lotusPetal(-72,.85,'#e2557d')}${lotusPetal(72,.85,'#e2557d')}${lotusPetal(-46,1,'#ec7596')}${lotusPetal(46,1,'#ec7596')}${lotusPetal(-22,1.100,'#f49ab2')}${lotusPetal(22,1.100,'#f49ab2')}${lotusPetal(0,1.150,'#fbc3d0')}<path d="M14 80q9-5 18 0t18 0t18 0t18 0" fill="none" stroke="#3b8291" stroke-width="3" stroke-linecap="round"/>`,
   `<path d="M8 74Q50 60 92 74" fill="none" stroke="#7a4a24" stroke-width="3.500" stroke-linecap="round"/>${leaf(16,72,-30,.7)}${leaf(84,72,30,.7)}${leaf(50,67,180,.6)}<g transform="translate(32 58)">${bird('#2c8a5b')}</g><g transform="translate(68 58) scale(-1 1)">${bird('#c22a43')}</g><path d="M50 30C38 22 42 12 50 18C58 12 62 22 50 30Z" fill="#e23c5c"/>`,
   `<circle cx="38" cy="54" r="22" fill="none" stroke="#d99a37" stroke-width="7"/><circle cx="62" cy="54" r="22" fill="none" stroke="#b8741c" stroke-width="7"/><path d="M52 37A22 22 0 0 1 60 54" fill="none" stroke="#d99a37" stroke-width="7"/><path d="M50 26C36 16 41 4 50 11C59 4 64 16 50 26Z" fill="#c22a43"/>`];
+ await breathe();
  const emblem=i=>`<svg viewBox="0 0 100 100" aria-hidden="true">${art[i]}</svg>`;
  const items=[...vows.children];
  items.forEach((li,i)=>li.insertAdjacentHTML('afterbegin',`<div class="emblem">${emblem(i)}</div>`));
@@ -226,6 +239,7 @@
   const key=step===0?'start':step===7?'last':step===8?'again':'next';
   steps.forEach(s=>s.hidden=s.dataset.step!==key);
  }
+ await breathe();
  vows.classList.add('live');next.hidden=false;place(0);show();
  next.onclick=()=>{
   if(walking)return;
@@ -241,12 +255,14 @@
  };
  near(stage,on=>stage.classList.toggle('rest',!on));
 
+ await breathe();
  /* ---------- palace doors ---------- */
  if(!calm.matches){
   const doors=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('open');doors.unobserve(e.target)}}),{threshold:.35});
   document.querySelectorAll('.world .jharokha').forEach(el=>{el.classList.add('has-doors');doors.observe(el)});
  }
 
+ await breathe();
  /* ---------- the evening: arch, full moon, lanterns, fireworks ---------- */
  {
   const section=document.getElementById('evening'),stageEl=section.firstElementChild,cv=document.getElementById('sky'),g=cv.getContext('2d');
@@ -335,13 +351,10 @@
   };
  }
 
- /* ---------- share, and the guest's name on the envelope ---------- */
+ await breathe();
+ /* ---------- share ---------- */
  const share=document.getElementById('shareWhatsApp');
  const shareText=()=>{share.href=whatsapp((isHindi()?'पूनम और ऋषिकेश के शुभ विवाह में आप सादर आमंत्रित हैं। १८ जनवरी २०२७, शाम ५:३० बजे।':'You are invited to the wedding of Poonam & Rishikesh, 18 January 2027, 5:30 PM.')+'\n'+base())};
  shareText();
  document.addEventListener('languagechange',()=>{musicLabel();shareText();show(view)});
- if(location.hash.startsWith('#for=')){
-  let guest='';try{guest=decodeURIComponent(location.hash.slice(5).replace(/\+/g,' ')).trim().slice(0,48)}catch{}
-  if(guest){const el=document.getElementById('envelopeName');el.textContent=guest;el.classList.add('for-guest')}
- }
-}
+})();

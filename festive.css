@@ -77,6 +77,7 @@ html.entry-locked:not(.entry-revealing) :is(h1 span,h1 em,.tagline){animation:no
 
 /* Seven pheras */
 .phere{--bg:#1d0a1f;position:relative;background:radial-gradient(ellipse at 28% 58%,#6b2023 0,transparent 48%),var(--bg);color:#fff1de;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(90px,9vw,140px) max(var(--gutter),calc((100% - 1300px)/2))}
+.phere-stage{aspect-ratio:700/590}
 .phere-stage svg{display:block;width:100%;height:auto;overflow:visible}
 .phere h2{color:#fff1de;font-size:clamp(46px,5.4vw,82px);margin-top:0}.phere h2 em{color:#f0bd7d}
 .phere-intro{color:#ecd5c3;max-width:32em}

@@ -55,12 +55,12 @@
     gate.classList.add('is-opening');
     const box=envelope.getBoundingClientRect();
     later(()=>window.petalBurst?.(box.left+box.width/2,box.top+box.height*.6,34),260);
-    later(()=>{gate.classList.add('monogram-stage');root.classList.add('entry-revealing');},1560);
+    later(()=>{gate.classList.add('monogram-stage');root.classList.add('entry-revealing');},1150);
     later(()=>{
       root.classList.add('entry-revealing');
       gate.classList.add('entry-exit');
-      later(release,680);
-    },2710);
+      later(release,480);
+    },2050);
   }
   envelope.addEventListener('click',()=>openInvitation(true));
   enter.addEventListener('click',()=>openInvitation(true));
@@ -79,4 +79,7 @@
     showGate();
     requestAnimationFrame(()=>{if(!gate.hidden&&!opening){gate.focus({preventScroll:true});}})
   }else opened=true;
+  window.setTimeout(()=>root.classList.remove('entry-first'),850);
+  // The guest tapped before this file had arrived.
+  if(window.entryTap&&!opened)openInvitation(window.entryTap!=='enterQuietly');
 })();

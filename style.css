@@ -1,7 +1,11 @@
-@font-face{font-family:Corm;src:url(CormorantGaramond_400Regular.woff);font-display:swap}
-@font-face{font-family:Corm;src:url(CormorantGaramond_400Regular_Italic.woff);font-style:italic;font-display:swap}
-@font-face{font-family:Jost;src:url(Jost_400Regular.woff);font-display:swap}
-@font-face{font-family:Hindi;src:url(hindi.ttf);font-display:swap}
+@font-face{font-family:Corm;src:url(CormorantGaramond_400Regular.woff2);font-display:swap}
+@font-face{font-family:Corm;src:url(CormorantGaramond_400Regular_Italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:Jost;src:url(Jost_400Regular.woff2);font-display:swap}
+@font-face{font-family:Hindi;src:url(hindi.woff2);font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF}
+/* Only the letters of the language button, so English readers skip the full Hindi font. */
+@font-face{font-family:HindiButton;src:url(hindi-button.woff2);font-display:swap}
+:root{--velvet-art:url(velvet.webp)}@media(max-width:700px){:root{--velvet-art:url(velvet-phone.webp)}}
+picture{display:contents}
 *{box-sizing:border-box}
 :root{--wine:#6d1730;--dark:#2e0c18;--burgundy:#421021;--paper:#f9ede0;--cream:#fff5e9;--ink:#49232d;--gold:#d9b480;--dust:#b29070;--line:#ac805c4d;--ser:Corm,Hindi,Georgia,serif;--sans:Jost,Hindi,sans-serif;--gutter:clamp(24px,6vw,110px);scroll-behavior:smooth;scroll-padding-top:81px}
 body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.55 var(--sans);overflow-x:hidden}
@@ -22,7 +26,7 @@ img{display:block;width:100%;height:auto}
 .tools{display:flex;align-items:center;gap:10px}
 .tools button{width:43px;height:43px;border:1px solid #e6c99c5b;border-radius:50%;display:grid;place-items:center;color:var(--cream);transition:background .2s}
 .tools button:hover{background:#f9e6cb29}
-#lang{font-size:.95rem}#lang:lang(hi){padding-top:4px}
+#lang{font-size:.95rem;font-family:Jost,HindiButton,sans-serif}#lang:lang(hi){padding-top:4px}
 .music-note{font-family:serif;font-size:1.36rem;line-height:1}
 .audio-bars{display:none;height:17px;align-items:center;gap:3px}
 #sound[aria-pressed=true] .music-note{display:none}
