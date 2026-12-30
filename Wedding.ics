@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mandal Parivaar//Wedding 2027//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:pr-20270116-mehendi@mandal.wedding
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Poonam & Rishikesh — Mehendi & Sangeet
+LOCATION:Charghara\, Karmatar\, Jamtara\, Jharkhand\, India
+END:VEVENT
+BEGIN:VEVENT
+UID:pr-20270117-haldi@mandal.wedding
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Poonam & Rishikesh — Haldi & Jal Pujan
+LOCATION:Charghara\, Karmatar\, Jamtara\, Jharkhand\, India
+END:VEVENT
+BEGIN:VEVENT
+UID:pr-20270118-wedding@mandal.wedding
+DTSTAMP:20261228T000000Z
+DTSTART:20270118T120000Z
+SUMMARY:Poonam & Rishikesh — Wedding
+LOCATION:Charghara\, Karmatar\, Jamtara\, Jharkhand\, India
+END:VEVENT
+END:VCALENDAR

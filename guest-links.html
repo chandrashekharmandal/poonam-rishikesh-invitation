@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Guest links · Poonam &amp; Rishikesh</title>
+<link rel="icon" href="plate-stamp.webp" type="image/webp">
+<link rel="stylesheet" href="style.css">
+<style>
+main{width:min(760px,100%);margin:auto;padding:56px 24px 80px}
+h1{font-size:clamp(46px,9vw,76px);line-height:.95;color:var(--wine);text-shadow:none}
+label{display:block;margin:28px 0 8px}
+textarea{width:100%;min-height:170px;padding:14px;font:1.1rem/1.6 var(--sans);color:var(--ink);background:#fffaf3;border:1px solid #b98d6c;border-radius:3px}
+ul{list-style:none;padding:0;margin:24px 0}
+li{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+li b{flex:1 1 200px;font:400 1.6rem/1.2 var(--ser);color:var(--wine);overflow-wrap:anywhere}
+li :is(a,button){min-height:44px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Write a name on every envelope</h1>
+<p style="margin-top:18px">Type one guest or family per line. Each gets a link that opens with their name on the envelope. Names are not saved anywhere, so keep this page open until you finish.</p>
+<label for="names">Guest names</label>
+<textarea id="names" placeholder="Sharma Family&#10;Asha ji"></textarea>
+<ul id="links" aria-live="polite"></ul>
+</main>
+<script>
+{
+ const names=document.getElementById('names'),list=document.getElementById('links');
+ const home=new URL('./',location.href).href.split('#')[0];
+ const draw=()=>list.replaceChildren(...names.value.split('\n').map(n=>n.trim().slice(0,48)).filter(Boolean).map(name=>{
+  const url=home+'#for='+encodeURIComponent(name),li=document.createElement('li'),b=document.createElement('b'),wa=document.createElement('a'),copy=document.createElement('button');
+  b.textContent=name;
+  wa.className=copy.className='under';wa.textContent='Send on WhatsApp';wa.target='_blank';wa.rel='noopener noreferrer';
+  wa.href='https://wa.me/?text='+encodeURIComponent(`${name}, you are invited to the wedding of Poonam & Rishikesh, 18 January 2027, 5:30 PM.\n${url}`);
+  copy.type='button';copy.textContent='Copy link';
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(url);copy.textContent='Copied'}catch{prompt('Copy this link',url)}setTimeout(()=>copy.textContent='Copy link',1800)};
+  li.append(b,wa,copy);return li}));
+ names.oninput=draw;draw();
+}
+</script>
+</body>
+</html>
