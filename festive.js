@@ -109,31 +109,6 @@
  document.querySelector('[data-shower]').onclick=()=>window.petalShower(70,'marigold');
 
  await breathe();
- /* ---------- the card that dances ---------- */
- {
-  const box=document.getElementById('dance'),card=box.firstElementChild,films=[...box.querySelectorAll('video')],titles=[...box.querySelector('.dance-titles').children],air=box.querySelector('.dance-flowers');
-  const blooms=[['mg-o','mg-y'],['rose-r','rose-p'],['rose-p','mg-y']]; // the flowers that carry each scene away
-  let now=0,seen=false,busy=false,timer=0;
-  const fetchFilm=i=>{const v=films[i];if(!v.src){v.poster=v.dataset.name+'.webp';v.src=v.dataset.name+'.mp4'}};
-  const play=()=>{clearTimeout(timer);films.forEach((v,i)=>{if(i!==now||!seen||calm.matches)v.pause()});if(!seen)return;fetchFilm(now);if(calm.matches)return;
-   films[now].play().catch(()=>{});films[(now+1)%3].preload='auto';fetchFilm((now+1)%3);timer=setTimeout(turn,6600)};
-  function swap(){films[now].classList.remove('now');titles[now].classList.remove('now');now=(now+1)%3;fetchFilm(now);films[now].currentTime=0;films[now].classList.add('now');titles[now].classList.add('now');box.dataset.now=now;play()}
-  function turn(){
-   if(busy)return;if(calm.matches){swap();return}
-   busy=true;clearTimeout(timer);const w=card.clientWidth,h=card.clientHeight,kinds=blooms[now],cols=5,rows=6,cell=w/cols,all=[];
-   for(let r=0;r<rows;r++)for(let c=0;c<=cols;c++){
-    const f=document.createElement('i'),size=cell*rand(1.65,2.25),x=(c-.5+(r%2?.5:0))*cell-size/2+cell/2+rand(-9,9),y=(r+.5)*h/rows-size/2+rand(-9,9),spin=rand(-160,160),late=(1-r/rows)*230+rand(0,110);
-    f.style.cssText=`width:${size}px;height:${size}px;background-image:url(flower-${kinds[(r+c)%2]}.webp)`;air.append(f);
-    all.push(f.animate([{transform:`translate(${x}px,${y+h*1.25}px) rotate(${-spin}deg) scale(.8)`,easing:'cubic-bezier(.2,.7,.3,1)'},{transform:`translate(${x}px,${y}px) rotate(0deg)`,offset:.46},{transform:`translate(${x}px,${y}px) rotate(6deg)`,offset:.56,easing:'cubic-bezier(.6,0,.8,.4)'},{transform:`translate(${x+rand(-70,70)}px,${y-h*1.3}px) rotate(${spin}deg) scale(.9)`}],{duration:1500,delay:late,fill:'both'}).finished);
-   }
-   setTimeout(swap,1070);Promise.all(all).finally(()=>{air.replaceChildren();busy=false});
-  }
-  document.getElementById('danceNext').onclick=turn;card.onclick=turn;
-  new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fetchFilm(0);kindsReady()}},{rootMargin:'900px'}).observe(box);
-  const kindsReady=()=>['mg-o','mg-y','rose-r','rose-p'].forEach(n=>{new Image().src=`flower-${n}.webp`});
-  new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;play()}),{threshold:.25}).observe(card);
- }
- await breathe();
  /* ---------- seven pheras ---------- */
  const NS='http://www.w3.org/2000/svg',make=html=>{const g=document.createElementNS(NS,'g');g.innerHTML=html;return g};
  const stage=document.getElementById('phereStage'),vows=document.getElementById('vows'),beads=document.getElementById('beads'),next=document.getElementById('phereNext');
@@ -161,13 +136,41 @@
  let bricks='';for(let i=0;i<7;i++)bricks+=`<path d="M${304+i*15.4} 432l6.5-7 6.5 7-6.5 7z" fill="#f6cf80"/>`;
  let ringFlowers='';for(let i=0;i<22;i++){const [x,y]=spot(i*Math.PI/11,{x:98,y:34});ringFlowers+=bloom(x,y+14,17,i%2?'pf-o':'pf-y')}
 
- // The couple: 48 rendered views each, one for every place on the circle, and a last one standing and smiling at us.
- const CW=208,CH=320,U=.75,STAND=48;
- const figure=name=>{const el=make(`<ellipse rx="${name==='bride'?50:34}" ry="9" fill="#0006"/><svg x="${-CW*U/2}" y="${-290*U}" width="${CW*U}" height="${CH*U}" viewBox="0 0 ${CW} ${CH}"><image width="${CW*7}" height="${CH*7}"/></svg>`);
-  const box=el.querySelector('svg');let shown=-1;
-  el.view=n=>{if(n!==shown){shown=n;box.setAttribute('viewBox',`${n%7*CW} ${Math.floor(n/7)*CH} ${CW} ${CH}`)}};
-  el.load=()=>box.firstChild.setAttribute('href',`walk-${name}.webp`);return el};
- const bride=figure('bride'),groom=figure('groom');
+ // The couple, drawn facing right with their feet at 0,0.
+ const buti=(pts,c='#f6c667')=>pts.map(([x,y,s=1])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-3.6q3 3.6 0 7.2q-3-3.6 0-7.2M-4 1q4-1 8 0" fill="${c}" stroke="${c}" stroke-width=".7"/>`).join('');
+ const face=(x,y,brow)=>`<path d="M${x-7} ${y-5}q3.500-2.600 6.500-.6M${x+4} ${y-5.6}q3-1.800 5.600.4" fill="none" stroke="#2a1410" stroke-width="${brow}" stroke-linecap="round"/><path d="M${x-6.500} ${y}q3 2.800 6 0M${x+4} ${y}q2.600 2.600 5 0" fill="none" stroke="#2a1410" stroke-width="1.5" stroke-linecap="round"/><path d="M${x+2.200} ${y+1}q2.600 4-.6 5" fill="none" stroke="#a8643f" stroke-width="1.1" stroke-linecap="round"/><circle cx="${x-6}" cy="${y+6}" r="3" fill="#e0705c" opacity=".28"/>`;
+ const bride=make(`<ellipse rx="54" ry="9" cy="2" fill="#0006"/>
+  <g class="sway"><path d="M-4-182C-30-176-32-140-36-112C-42-76-60-40-66-8Q-46 4-22-2L-6-110Z" fill="url(#veil)"/><path d="M-4-182C-30-176-32-140-36-112C-42-76-60-40-66-8" fill="none" stroke="#f3c468" stroke-width="3"/><path d="M-66-8Q-46 4-22-2" fill="none" stroke="#f3c468" stroke-width="5"/>${buti([[-30,-120],[-34,-92],[-42,-64],[-50,-36],[-32,-46],[-26,-76],[-36,-20]])}</g>
+  <path d="M-15-96C-24-66-44-28-50-4Q2 12 52-4C46-28 26-66 17-96Z" fill="url(#lehenga)"/>
+  <path d="M-8-94C-14-60-24-26-27 2M1-94C1-60 1-26 1 5M10-94C16-60 26-26 29 2" fill="none" stroke="#7d0c25" stroke-width="1.6" opacity=".7"/>
+  <path d="M-50-4Q2 12 52-4L48-19Q2-4-45-19Z" fill="#f0bd5c"/><path d="M-47-12Q2 4 50-12" fill="none" stroke="#a3162f" stroke-width="2" stroke-dasharray="3 4"/><path d="M-43-25Q2-10 46-25" fill="none" stroke="#f0bd5c" stroke-width="1.8"/>
+  ${buti([[-20,-42],[-9,-58],[11,-58],[22,-42],[1,-36],[-34,-32],[37,-32],[1,-74],[-14,-30],[16,-30]],'#ffd987')}
+  <path d="M-15-96Q1-91 17-96L16-103Q1-98-14-103Z" fill="#f0bd5c"/>
+  <path d="M-13-103Q1-98 15-103L16-124Q15-135 7-137H-5Q-15-135-15-124Z" fill="#9c1330"/><path d="M-13-106Q1-101 15-106" fill="none" stroke="#f3c468" stroke-width="2"/>
+  <path d="M-4-147h11v11q-5 6-11 0z" fill="#c98658"/><path d="M-9-136Q1-120 12-136" fill="none" stroke="#f6c667" stroke-width="4"/><path d="M-8-132Q1-104 11-132" fill="none" stroke="#f6c667" stroke-width="1.6"/><circle cx="1.500" cy="-117" r="3.600" fill="#f6c667"/><circle cx="1.500" cy="-117" r="1.500" fill="#1f7a55"/>
+  <path d="M-12-126Q-20-108-8-103" fill="none" stroke="#9c1330" stroke-width="11" stroke-linecap="round"/><path d="M-6-103Q8-98 20-108" fill="none" stroke="#dc9f70" stroke-width="7.500" stroke-linecap="round"/><path d="M13-126Q24-116 21-108" fill="none" stroke="#9c1330" stroke-width="10" stroke-linecap="round"/>
+  <path d="M4-105l3 7M8-106l3 7M12-107l3 7" stroke="#f6c667" stroke-width="2.200"/><path d="M19-112q7-4 9-10q3 6-1 13q-4 5-9 3z" fill="#dc9f70"/><circle cx="23" cy="-112" r="2" fill="#8a2c18"/>
+  <path d="M-10-150Q-15-184 5-185Q24-184 22-160Q21-150 17-144Q-2-142-10-150Z" fill="#23110f"/>
+  <path d="M-7-160Q-7-176 6-177Q20-176 20-160Q20-144 8-139Q-6-143-7-160Z" fill="#dc9f70"/><path d="M-8-158Q-8-178 7-179Q0-172-3-165Q-5-160-8-158ZM21-158Q21-178 7-179Q15-172 17-165Q18-160 21-158Z" fill="#23110f"/>
+  ${face(7,-159,1.5)}<path d="M4-148.500q4 3.400 7.500 0q-3.600-1.800-7.500 0z" fill="#b01c34"/><circle cx="7.500" cy="-167" r="1.700" fill="#c0132f"/><path d="M7-179v6" stroke="#f6c667" stroke-width="1.500"/><circle cx="7" cy="-172" r="2.300" fill="#f6c667"/><circle cx="12.500" cy="-151" r="2.600" fill="none" stroke="#f6c667" stroke-width="1"/>
+  <path d="M-8-153l-3 8h6z" fill="#f6c667"/><circle cx="-8" cy="-154" r="2.400" fill="#f6c667"/><circle cx="-8" cy="-143" r="1.300" fill="#fff4d0"/>
+  <path d="M-12-126C-20-146-22-192 7-192Q24-191 25-168Q20-183 7-184C-8-184-10-166-9-152C-9-142-10-134-4-126C-10-120-14-118-18-112Z" fill="url(#veil)"/><path d="M25-168Q20-183 7-184C-8-184-10-166-9-152C-9-142-10-134-4-126" fill="none" stroke="#f6c667" stroke-width="2.600"/>`);
+ const groom=make(`<ellipse rx="42" ry="8" cy="2" fill="#0006"/>
+  <g class="leg"><path d="M-14-46h13l-1 42h-11z" fill="#e9d7b4"/><path d="M-14-6h12q9 2 11 7q-12 3-23 0z" fill="#a51d35"/></g><g class="leg two"><path d="M4-46h13l-2 42H5z" fill="#f4e6c9"/><path d="M4-6h12q9 2 11 7q-12 3-23 0z" fill="#c22a43"/><path d="M5-3h14" stroke="#f3c468" stroke-width="1.600"/></g>
+  <path d="M-20-138Q2-146 23-138C27-104 29-70 33-32Q4-20-29-32C-25-70-24-104-20-138Z" fill="url(#ivory)"/>
+  <path d="M-29-32Q4-20 33-32L32-42Q4-30-28-42Z" fill="#dda94f"/><path d="M-28-37Q4-25 32-37" fill="none" stroke="#a5202f" stroke-width="1.600" stroke-dasharray="2 4"/>
+  <path d="M7-142C9-104 9-70 9-28" fill="none" stroke="#dda94f" stroke-width="4"/>${[-128,-116,-104,-92,-80].map(y=>`<circle cx="8.500" cy="${y}" r="1.900" fill="#a5202f"/>`).join('')}
+  ${buti([[-12,-112],[-14,-88],[-17,-62],[-6,-74],[-7,-100],[20,-112],[21,-86],[24,-60],[-8,-50],[18,-48]],'#d3a45a')}
+  <path d="M-3-152h13v12q-6 7-13 0z" fill="#c3855a"/><path d="M-5-144Q4-136 13-144L12-137Q4-130-4-137Z" fill="#dda94f"/>
+  <path d="M-9-139Q4-104 18-139" fill="none" stroke="#fffaf0" stroke-width="3" stroke-dasharray=".1 4.200" stroke-linecap="round"/><path d="M-6-139Q4-116 15-139" fill="none" stroke="#fffaf0" stroke-width="3" stroke-dasharray=".1 4.200" stroke-linecap="round"/>
+  <path d="M17-132Q30-116 26-100" fill="none" stroke="#f1e1c0" stroke-width="12" stroke-linecap="round"/><path d="M26-100Q22-92 14-93" fill="none" stroke="#f8ecd3" stroke-width="10" stroke-linecap="round"/><circle cx="10" cy="-94" r="5.500" fill="#d59a6d"/><path d="M17-98v10" stroke="#dda94f" stroke-width="2.600"/>
+  <path d="M-21-137Q-13-144-3-143C-2-112-6-84-10-46L-31-50C-27-84-25-112-21-137Z" fill="url(#stole)"/><path d="M-10-46L-31-50M-11-54L-30-58" stroke="#f3c468" stroke-width="3"/><path d="M-3-143C-2-112-6-84-10-46M-21-137C-25-112-27-84-31-50" fill="none" stroke="#f3c468" stroke-width="1.800"/>${buti([[-14,-122],[-16,-102],[-18,-82],[-20,-66]])}
+  <path d="M-20-128Q-28-108-20-96" fill="none" stroke="#e4d1a9" stroke-width="11" stroke-linecap="round"/>
+  <path d="M-8-166Q-8-184 6-184Q21-184 21-166Q21-147 8-143Q-7-147-8-166Z" fill="#d59a6d"/><path d="M-9-168q3 4 2 14l-3-3zM-7-160Q-5-147 7-143Q20-147 21-160Q18-150 8-149Q-3-150-7-160Z" fill="#2a1712"/><ellipse cx="-8" cy="-163" rx="2.800" ry="4" fill="#c08056"/>
+  ${face(8,-166,2.100)}<path d="M3-156.500q5-2.600 11 0" fill="none" stroke="#2a1712" stroke-width="2.200" stroke-linecap="round"/><path d="M6-153q3 2 6 0" fill="none" stroke="#9c4a35" stroke-width="1.600" stroke-linecap="round"/><path d="M8.500-178v6" stroke="#c0132f" stroke-width="2"/>
+  <path d="M-12-172Q-20-206 6-209Q31-207 25-173Q7-185-12-172Z" fill="url(#turban)"/><path d="M-13-177Q2-206 27-190M-14-186Q-2-206 18-206M-11-172Q8-194 26-179" fill="none" stroke="#f3c468" stroke-width="1.700"/>
+  <path d="M-12-184q-13 6-12 30q4 8 8 0q-2-14 6-22z" fill="url(#stole)"/><path d="M-24-156q4 9 8 1" fill="none" stroke="#f3c468" stroke-width="2"/>
+  <path d="M15-196q-1-17 11-25q3 14-6 26z" fill="#fff6df"/><path d="M17-197q1-11 8-20" fill="none" stroke="#dda94f" stroke-width="1.200"/><circle cx="16.500" cy="-193" r="4.600" fill="#f3c468"/><circle cx="16.500" cy="-193" r="2.200" fill="#1f7a55"/>`);
  await breathe();
  const grad=(id,stops,v=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}">${stops.map((c,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
  await breathe();
@@ -193,13 +196,15 @@
  await breathe();
  const cloth=make('<path fill="none" stroke="#f3c468" stroke-width="11" stroke-linecap="round"/><path fill="none" stroke="#c22a43" stroke-width="7" stroke-linecap="round"/><g><path d="M-3 4l-9 22 8-3 3 7 4-22zM3 4l9 20-8-2-2 8-3-20z" fill="#c22a43" stroke="#f3c468" stroke-width="1.500"/><circle r="7" fill="#dd4560" stroke="#f3c468" stroke-width="2"/></g>');
  const behind=stage.querySelector('#behind'),front=stage.querySelector('#front'),lamps=[...stage.querySelectorAll('.diya')],steps=[...next.children];
- const START=Math.PI*1.215,GAP=Math.PI*.2,FULL=Math.PI*2;
+ const legs=[...groom.querySelectorAll('.leg')],START=Math.PI*1.215,GAP=Math.PI*.2;
  function place(turn){
-  const moving=turn%FULL>.001;
-  const pos=[[groom,START+turn+GAP/2],[bride,START+turn-GAP/2]].map(([el,a])=>{
-   const [x,y]=spot(a,O),s=1.03+(y-C.y)/O.y*.13;el.view(moving?Math.floor(a%FULL/FULL*48)%48:STAND);
-   el.setAttribute('transform',`translate(${x.toFixed(1)} ${(y+30).toFixed(1)}) scale(${s.toFixed(3)})`);return{el,x,y:y+30,s}});
-  const [g,b]=pos,x1=g.x,y1=g.y-84*g.s,x2=b.x,y2=b.y-96*b.s,mx=(x1+x2)/2,my=Math.max(y1,y2)+22;
+  const stride=Math.sin(turn*11),moving=turn%(Math.PI*2)>.001;
+  const pos=[[groom,START+turn+GAP/2,0],[bride,START+turn-GAP/2,1.4]].map(([el,a,lag])=>{
+   const [x,y]=spot(a,O),s=1.06+(y-C.y)/O.y*.15,dir=Math.cos(a)*3.2,flip=Math.sign(dir||1)*Math.min(1,Math.max(.3,Math.abs(dir)));
+   const hop=moving?Math.abs(Math.sin(turn*11+lag))*4:0,tilt=moving?Math.sin(turn*11+lag)*1.6:0;
+   el.setAttribute('transform',`translate(${x.toFixed(1)} ${(y+30-hop).toFixed(1)}) rotate(${tilt.toFixed(2)}) scale(${(s*flip).toFixed(3)} ${s.toFixed(3)})`);return{el,x,y:y+30,s,flip}});
+  legs[0].setAttribute('transform',`translate(${moving?stride*6:0} 0)`);legs[1].setAttribute('transform',`translate(${moving?-stride*6:0} 0)`);
+  const [g,b]=pos,x1=g.x-20*g.s*g.flip,y1=g.y-72*g.s,x2=b.x+12*b.s*b.flip,y2=b.y-98*b.s,mx=(x1+x2)/2,my=Math.max(y1,y2)+22;
   const d=`M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`;cloth.children[0].setAttribute('d',d);cloth.children[1].setAttribute('d',d);
   cloth.children[2].setAttribute('transform',`translate(${mx} ${(y1+y2)/4+my/2})`);
   const layer=(g.y+b.y)/2-30<C.y?behind:front,order=[...pos.sort((p,q)=>p.y-q.y).map(p=>p.el),cloth];
@@ -249,7 +254,6 @@
   requestAnimationFrame(walk);
  };
  near(stage,on=>stage.classList.toggle('rest',!on));
- new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();groom.load();bride.load()}},{rootMargin:'1200px'}).observe(stage);
 
  await breathe();
  /* ---------- palace doors ---------- */

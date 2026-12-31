@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
-const header=$('.header'),nav=$('#navigation'),menu=$('.menu'),lang=$('#lang'),music=$('#musicBox'),sound=$('#sound'),cinema=$('#cinema'),film=$('#cinema video'),count=$('#count');
+const header=$('.header'),nav=$('#navigation'),menu=$('.menu'),lang=$('#lang'),music=$('#musicBox'),sound=$('#sound'),cinema=$('#cinema'),film=$('video'),count=$('#count');
 let hi=false,wasPlaying=false;
 const label=(el,en,hindi)=>el.setAttribute('aria-label',hi?hindi:en);
 function menuState(open){nav.classList.toggle('open',open);header.classList.toggle('expanded',open);menu.setAttribute('aria-expanded',String(open));label(menu,open?'Close navigation':'Open navigation',open?'मेन्यू बंद करें':'मेन्यू खोलें')}
