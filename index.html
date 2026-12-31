@@ -159,6 +159,23 @@
   </section>
   <section id="celebrations" class="celebrations">
     <div class="section-title reveal"><p class="kicker" data-hi="१६ – १८ जनवरी २०२७">16 – 18 January 2027</p><h2 data-hi="विवाह के <em>रंग</em>">Three days of <em>joy.</em></h2><p class="body-copy" data-hi="तीन दिन, अपनों का साथ और जीवन भर की खूबसूरत यादें।">Three days of music, laughter, tradition and new memories.</p></div>
+    <div class="dance" id="dance" data-now="0">
+      <div class="dance-card">
+        <p class="dance-names" data-hi="पूनम संग ऋषिकेश">Poonam weds Rishikesh</p>
+        <div class="dance-titles">
+          <div class="now"><h3 data-hi="मेहंदी <em>और संगीत</em>">Mehendi <em>&amp; Sangeet</em></h3><p data-hi="शनिवार, १६ जनवरी">Saturday, 16 January</p></div>
+          <div><h3 data-hi="हल्दी">Haldi</h3><p data-hi="रविवार, १७ जनवरी">Sunday, 17 January</p></div>
+          <div><h3 data-hi="शुभ विवाह">The Wedding</h3><p data-hi="सोमवार, १८ जनवरी · शाम ५:३० बजे">Monday, 18 January · 5:30 PM</p></div>
+        </div>
+        <div class="dance-window">
+          <video class="now" muted loop playsinline preload="none" width="600" height="800" data-name="dance-mehendi" aria-label="Poonam and Rishikesh in green, dancing under lanterns"></video>
+          <video muted loop playsinline preload="none" width="600" height="800" data-name="dance-haldi" aria-label="Poonam in yellow and Rishikesh in white, dancing among marigolds"></video>
+          <video muted loop playsinline preload="none" width="600" height="800" data-name="dance-wedding" aria-label="Poonam and Rishikesh in wedding clothes, dancing hand in hand"></video>
+        </div>
+        <div class="dance-flowers" aria-hidden="true"></div>
+      </div>
+      <button class="btn wine" id="danceNext" data-hi="अगला उत्सव">Next celebration</button>
+    </div>
     <div class="day-picker" aria-label="Celebration dates">
       <a href="#mehendi"><b data-hi="१६">16</b><span data-hi="मेहंदी और संगीत">Mehendi &amp; Sangeet</span></a>
       <a href="#haldi"><b data-hi="१७">17</b><span data-hi="हल्दी और जल पूजन">Haldi &amp; Jal Pujan</span></a>
@@ -232,7 +249,7 @@
       <p class="kicker" data-hi="एक ख़ास निमंत्रण">A little preview of the celebrations</p>
       <h2 data-hi="शादी की तारीख<br><em>याद रखें।</em>">Save the <em>date.</em></h2>
       <p class="body-copy" data-hi="१८ जनवरी २०२७। हमारा शुभ विवाह आपके साथ और भी खास होगा।">18 January 2027. We can’t wait to celebrate this special day with you.</p>
-      <div class="film-actions"><button class="btn wine" data-video data-hi="फ़िल्म देखें">Play invitation film</button><a class="under" href="Invitation.mp4" download="Poonam-Rishikesh-Save-the-Date.mp4" data-hi="वीडियो डाउनलोड करें">Download film</a></div>
+      <div class="film-actions"><button class="btn wine" data-video data-hi="फ़िल्म देखें">Play invitation film</button><a class="under" href="SaveTheDate.mp4" download="Poonam-Rishikesh-Save-the-Date.mp4" data-hi="वीडियो डाउनलोड करें">Download film</a></div>
     </div>
   </section>
   <section id="venue" class="venue">
@@ -259,8 +276,8 @@
 </main>
 <footer><a class="monogram" href="#invitation" aria-label="Back to invitation">P<em>&amp;</em>R</a><div><p data-hi="आपके आगमन की प्रतीक्षा में।">Looking forward to celebrating with you.</p><p class="footer-name" data-hi="सप्रेम, मंडल परिवार">With love, Mandal Parivaar</p></div><div class="footer-actions"><button id="replayOpening" class="under" data-hi="निमंत्रण फिर से खोलें">Replay opening</button><a id="shareWhatsApp" class="under" target="_blank" rel="noopener noreferrer" data-hi="व्हाट्सऐप पर साझा करें">Share on WhatsApp</a><button id="share" class="under" data-hi="निमंत्रण का लिंक कॉपी करें">Copy invitation link</button></div><div id="toast" role="status"></div></footer>
 <dialog id="cinema" aria-label="Wedding invitation film">
-  <div class="movie"><video playsinline controls preload="none" src="Invitation.mp4"></video><button id="close" aria-label="Close video">×</button></div>
-  <a href="Invitation.mp4" download="Poonam-Rishikesh-Save-the-Date.mp4" data-hi="वीडियो डाउनलोड करें">Download invitation film</a>
+  <div class="movie"><video playsinline controls preload="none" src="SaveTheDate.mp4"></video><button id="close" aria-label="Close video">×</button></div>
+  <a href="SaveTheDate.mp4" download="Poonam-Rishikesh-Save-the-Date.mp4" data-hi="वीडियो डाउनलोड करें">Download invitation film</a>
 </dialog>
 <script src="site.js" defer></script>
 <script src="opening.js" defer></script>

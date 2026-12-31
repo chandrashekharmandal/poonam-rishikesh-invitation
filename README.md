@@ -28,7 +28,10 @@ Open http://localhost:8000 in a browser. Tap **Tap to Open** to start a randomly
 - guest-links.html — makes links that open with a guest's name on the envelope, e.g. `/#for=Sharma%20Family`
 - site.js, opening.js — countdown, navigation, language, film and randomized music controls
 - wedding-song-20.mp3, wedding-song-22.mp3, wedding-song-23.mp3 — the three user-uploaded audio tracks, optimized for web playback, full-length
-- Invitation.mp4 — save-the-date film
+- SaveTheDate.mp4 — save-the-date film with the dancing couple (28 seconds, upright, for WhatsApp too)
+- Invitation.mp4 — the first save-the-date film, kept but no longer shown
+- dance-*.mp4, dance-*.webp, flower-*.webp — the card that dances: Mehendi, Haldi and Wedding
+- walk-bride.webp, walk-groom.webp — the couple walking the seven pheras
 - WebP illustrations and local font files, with font licenses
 - Wedding.ics — calendar events
 - .nojekyll — prevents GitHub Pages from processing this static website
