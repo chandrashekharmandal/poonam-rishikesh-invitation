@@ -280,3 +280,11 @@ html:lang(hi) .hero-date p,html:lang(hi) .hero-date small{font-size:.76rem}
 @media(min-width:701px){}
 @media(max-width:700px){}
 @media(prefers-reduced-motion:reduce){.arch-photo:after,.film-poster:after{animation:none;opacity:.35}}
+
+/* 2027 animated invitation film: preserve the full 9:16 card without cropping. */
+.film-preview--animated{aspect-ratio:9/16;max-width:340px;transform:rotate(-2deg);padding:7px}
+.film-preview--animated .film-poster,.film-preview--animated .film-play{inset:7px}
+.film-preview--animated .film-poster img{object-fit:contain;object-position:center;display:block}
+.film-preview--animated .film-poster:after{display:none}
+.film-preview--animated .film-play .big-play{width:66px;height:66px;box-shadow:0 6px 30px #210b1555}
+@media(max-width:700px){.film-preview--animated{width:min(76vw,300px);transform:none}}

@@ -18,7 +18,7 @@
 <link rel="preload" href="Jost_400Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="opening-paper.webp" as="image" fetchpriority="high">
 <link rel="preload" href="velvet-phone.webp" as="image" fetchpriority="high" media="(max-width:700px)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261231-film">
 <link rel="stylesheet" href="opening.css">
 <link rel="stylesheet" href="festive.css">
 <style>#musicNotice{position:fixed;bottom:max(1.25rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:89vw;z-index:999;background:#310d19;color:#fff6dd;padding:.7rem 1rem;border:1px solid #bd975a;border-radius:.4rem;font:14px/1.4 Jost,Arial,sans-serif;text-align:center;box-shadow:0 6px 28px #0003} #musicNotice:empty{display:none}</style>
@@ -223,16 +223,15 @@
     </div>
   </section>
   <section id="film" class="film-section">
-    <div class="film-preview reveal">
-      <div class="film-poster"><picture><source media="(max-width:700px)" srcset="portrait-phone.webp"><img src="portrait.webp" alt="" loading="lazy"></picture></div>
-      <div class="film-caption"><span data-hi="पूनम">Poonam</span><em>&amp;</em><span data-hi="ऋषिकेश">Rishikesh</span><small data-hi="१८ जनवरी २०२७">18 January 2027</small></div>
+    <div class="film-preview film-preview--animated reveal">
+      <div class="film-poster"><img src="SaveTheDate-2027-poster.webp" alt="Poonam and Rishikesh dancing in wedding attire — Save the date, 18 January 2027" loading="lazy" width="540" height="960"></div>
       <button id="play" class="film-play" data-video aria-label="Play invitation film"><span class="big-play" aria-hidden="true"></span></button>
     </div>
     <div class="film-info reveal">
       <p class="kicker" data-hi="एक ख़ास निमंत्रण">A little preview of the celebrations</p>
       <h2 data-hi="शादी की तारीख<br><em>याद रखें।</em>">Save the <em>date.</em></h2>
       <p class="body-copy" data-hi="१८ जनवरी २०२७। हमारा शुभ विवाह आपके साथ और भी खास होगा।">18 January 2027. We can’t wait to celebrate this special day with you.</p>
-      <div class="film-actions"><button class="btn wine" data-video data-hi="फ़िल्म देखें">Play invitation film</button><a class="under" href="Invitation.mp4" download="Poonam-Rishikesh-Save-the-Date.mp4" data-hi="वीडियो डाउनलोड करें">Download film</a></div>
+      <div class="film-actions"><button class="btn wine" data-video data-hi="फ़िल्म देखें">Play invitation film</button><a class="under" href="Poonam-Rishikesh-Save-the-Date-2027.mp4" download="Poonam-Rishikesh-Save-the-Date-2027.mp4" data-hi="वीडियो डाउनलोड करें">Download film</a></div>
     </div>
   </section>
   <section id="venue" class="venue">
@@ -259,8 +258,8 @@
 </main>
 <footer><a class="monogram" href="#invitation" aria-label="Back to invitation">P<em>&amp;</em>R</a><div><p data-hi="आपके आगमन की प्रतीक्षा में।">Looking forward to celebrating with you.</p><p class="footer-name" data-hi="सप्रेम, मंडल परिवार">With love, Mandal Parivaar</p></div><div class="footer-actions"><button id="replayOpening" class="under" data-hi="निमंत्रण फिर से खोलें">Replay opening</button><a id="shareWhatsApp" class="under" target="_blank" rel="noopener noreferrer" data-hi="व्हाट्सऐप पर साझा करें">Share on WhatsApp</a><button id="share" class="under" data-hi="निमंत्रण का लिंक कॉपी करें">Copy invitation link</button></div><div id="toast" role="status"></div></footer>
 <dialog id="cinema" aria-label="Wedding invitation film">
-  <div class="movie"><video playsinline controls preload="none" src="Invitation.mp4"></video><button id="close" aria-label="Close video">×</button></div>
-  <a href="Invitation.mp4" download="Poonam-Rishikesh-Save-the-Date.mp4" data-hi="वीडियो डाउनलोड करें">Download invitation film</a>
+  <div class="movie"><video playsinline controls preload="none" poster="SaveTheDate-2027-poster.webp" src="Poonam-Rishikesh-Save-the-Date-2027.mp4"></video><button id="close" aria-label="Close video">×</button></div>
+  <a href="Poonam-Rishikesh-Save-the-Date-2027.mp4" download="Poonam-Rishikesh-Save-the-Date-2027.mp4" data-hi="वीडियो डाउनलोड करें">Download invitation film</a>
 </dialog>
 <script src="site.js" defer></script>
 <script src="opening.js" defer></script>
